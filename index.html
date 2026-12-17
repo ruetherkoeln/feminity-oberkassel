@@ -104,7 +104,8 @@
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Curl Couture", "serviceType": "Locken-Styling"}, "price": "89", "priceCurrency": "EUR"},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Green Peel®", "serviceType": "Gesichtsbehandlung"}, "price": "215", "priceCurrency": "EUR"},
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Permanent Make-up (PMU)", "serviceType": "Permanent Make-up"}, "priceSpecification": {"@type": "PriceSpecification", "price": "Auf Anfrage"}},
-    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Scalp Treatment", "serviceType": "Kopfhautbehandlung"}, "price": "350", "priceCurrency": "EUR"}
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Scalp Treatment", "serviceType": "Kopfhautbehandlung"}, "price": "350", "priceCurrency": "EUR"},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Massage", "serviceType": "Massage", "url": "https://feminity-oberkassel.de/blog/massagen-duesseldorf.html"}}
   ],
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -325,6 +326,8 @@ h2{font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:2rem;text-align:center}
 .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem;margin-top:4rem}
 .service-card{background:#fff;padding:2.5rem;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.08);display:flex;flex-direction:column;height:100%}
 .service-card h3{font-size:1.75rem;margin-bottom:1rem}
+/* Dreispaltig: einzelne siebte Karte mittig statt links */
+@media(min-width:1044px) and (max-width:1383px){#leistungen .service-card:last-child{grid-column:2}}
 .service-badge{background:rgba(201,167,74,.15);color:var(--gold);font-size:.7rem;font-weight:700;padding:.4rem 1rem;border-radius:20px;margin-bottom:1rem;display:inline-block;align-self:flex-start}
 .service-price{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:2rem;border-top:1px solid #EDE7DD}
 .service-price strong{font-size:1.75rem}
@@ -601,6 +604,13 @@ gtag('config', 'G-V5ZLVNKNZG');
         <h3>Scalp Treatment</h3>
         <p>Spezialbehandlung für die Kopfhaut. Öffnen der Hautporen, Stärkung der Follikel für perfekt nachwachsendes, gesundes Haar.</p>
         <div class="service-price"><span>ab <strong>350€</strong></span></div>
+      </div>
+      <div class="service-card">
+        <span class="service-badge">SIGNATURE</span>
+        <h3>Massagen</h3>
+        <p>Aromaöl, Hot Stone, Kräuterstempel oder klassisch – von einer Masseurin mit 16 Jahren Erfahrung.</p>
+        <a class="service-link" href="blog/massagen-duesseldorf.html">Mehr zu Massagen →</a>
+        <div class="service-price"><span>klassisch rund <strong>90€</strong> / Stunde</span></div>
       </div>
     </div>
     <div style="text-align:center;margin-top:4rem">

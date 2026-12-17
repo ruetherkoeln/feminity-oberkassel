@@ -33,7 +33,12 @@
     },
     {
       "source": "/blog/liposan-nad-drips.html",
-      "destination": "/beauty-drips-duesseldorf.html",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/beauty-drips-duesseldorf.html",
+      "destination": "/",
       "permanent": true
     },
     {

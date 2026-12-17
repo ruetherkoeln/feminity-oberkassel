@@ -148,7 +148,7 @@ die Seite geschlossen, ist der Bogen weg — deshalb die dritte Stufe:
 - **Auftragsverarbeitung mit Vercel.** Das Projekt liegt auf dem Hobby-Plan;
   Vercels AVV gilt laut deren DPA nur für Pro und Enterprise. Für Bild- und
   Ton-Einwilligungen ist das vertretbar, für Bögen mit **Gesundheitsdaten**
-  (PMU, Laser, Infusionen) sollte vorher ein AVV stehen — also Pro-Plan.
+  (PMU, Laser) sollte vorher ein AVV stehen — also Pro-Plan.
 - **Aufbewahrung.** Im Postfach liegende Einwilligungen sollten nach Widerruf
   oder Ende der Nutzung gelöscht werden. Dafür braucht es eine Routine im Salon,
   die Technik kann das nicht übernehmen.

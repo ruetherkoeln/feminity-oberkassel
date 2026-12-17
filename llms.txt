@@ -1,6 +1,6 @@
 # Feminity Oberkassel – Friseur & Beauty Salon in Düsseldorf-Oberkassel
 
-> Feminity Oberkassel ist ein exklusiver Friseur- und Beauty-Salon in Düsseldorf-Oberkassel, Hansaallee 1a, im Me&All Hotel. Betreiberin ist die Groom&Glow UG (haftungsbeschränkt). Der Salon bietet Haarschnitt, Haarfarbe (u. a. Balayage), Locken-Styling, Brautstyling, Gesichts- und Hautbehandlungen (u. a. Green Peel®), Permanent Make-up (PMU) sowie Beauty Drips (Vitamin- und Aufbau-Infusionen). Termine werden online gebucht.
+> Feminity Oberkassel ist ein exklusiver Friseur- und Beauty-Salon in Düsseldorf-Oberkassel, Hansaallee 1a, im Me&All Hotel. Betreiberin ist die Groom&Glow UG (haftungsbeschränkt). Der Salon bietet Haarschnitt, Haarfarbe (u. a. Balayage), Locken-Styling, Brautstyling, Gesichts- und Hautbehandlungen (u. a. Green Peel®), Permanent Make-up (PMU) sowie Massagen. Termine werden online gebucht.
 
 ## Eckdaten
 - **Name:** Feminity Oberkassel
@@ -16,7 +16,6 @@
 - **Haut & Gesicht:** Green Peel® Kräuterschälkur, Neovita-Gesichtsbehandlungen (auch für Allergiker), Microdermabrasion
 - **Permanent Make-up (PMU):** Powder Brows, Lip Blush
 - **Augenbrauen:** Brow Lamination / Browlifting
-- **Beauty Drips:** Vitamin- und Aufbau-Infusionen
 - **Laser-Haarentfernung:** Nd:YAG, alle Hauttypen
 - **Massagen:** Aromamassage, Hot-Stone-Massage, Kräuterstempelmassage sowie klassische Formen (Rücken, Nacken/Schultern, Ganzkörper)
 
@@ -28,7 +27,6 @@
 ## Wichtige Seiten
 - [Startseite](https://feminity-oberkassel.de/): Überblick, Leistungen, Team, Standort, FAQ
 - [English version](https://feminity-oberkassel.de/en/): English overview of services
-- [Beauty Drips Düsseldorf](https://feminity-oberkassel.de/beauty-drips-duesseldorf.html): Vitamin- und Aufbau-Infusionen
 - [Massagen Düsseldorf-Oberkassel](https://feminity-oberkassel.de/blog/massagen-duesseldorf.html): Aroma-, Hot-Stone- und Kräuterstempelmassage
 - [Mini Rings, Micro Rings & Tressen](https://feminity-oberkassel.de/blog/mini-micro-rings-tressen.html): Extensions ohne Kleber und Hitze, Full-Service von Beratung über Haarbeschaffung bis Einsetzen
 - [Blog / Magazin](https://feminity-oberkassel.de/blog.html): Ratgeber zu Behandlungen (Brow Lamination, Green Peel, PMU, Balayage u. a.)

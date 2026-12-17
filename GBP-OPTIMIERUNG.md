@@ -15,7 +15,7 @@ Diese Angaben müssen **wortgleich** mit der Website übereinstimmen (Name, Adre
 |---|---|
 | **Name** | `Feminity Oberkassel` |
 | **Adresse** | `Hansaallee 1a, 40549 Düsseldorf` |
-| **Telefon** | `+49 176 87438736` |
+| **Telefon** | `+49 151 14994870` |
 | **Website** | `https://feminity-oberkassel.de` |
 | **Buchungslink** | Treatwell-Profil verlinken (siehe Abschnitt 5) |
 
@@ -96,7 +96,7 @@ Im Dashboard unter „Leistungen" — pro Kategorie Services anlegen. Name + Kur
 
 **Weitere Behandlungen**
 - Laser-Haarentfernung (Nd:YAG) — dauerhafte Haarreduktion für alle Hauttypen
-- Beauty Drips — NAD+, Vitamin- und Aufbau-Infusionen
+- Beauty Drips — Vitamin- und Aufbau-Infusionen
 - Massagen — Aroma, Hot Stone, Kräuterstempel und klassisch; auch sonntags
 
 **Buchungslink:** Treatwell-Profil als Termin-/Buchungslink hinterlegen

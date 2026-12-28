@@ -75,9 +75,37 @@
       "source": "/bewerber/unterlagen.html",
       "destination": "/bewerber.html#hochladen",
       "permanent": true
+    },
+    {
+      "source": "/urlaub",
+      "missing": [{ "type": "host", "value": "urlaub.feminity-oberkassel.de" }],
+      "destination": "https://urlaub.feminity-oberkassel.de/",
+      "permanent": false
+    },
+    {
+      "source": "/urlaub/:path*",
+      "missing": [{ "type": "host", "value": "urlaub.feminity-oberkassel.de" }],
+      "destination": "https://urlaub.feminity-oberkassel.de/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "urlaub.feminity-oberkassel.de" }],
+      "destination": "/urlaub/index.html"
+    },
+    {
+      "source": "/((?!api/|urlaub/).*)",
+      "has": [{ "type": "host", "value": "urlaub.feminity-oberkassel.de" }],
+      "destination": "/urlaub/$1"
     }
   ],
   "headers": [
+    {
+      "source": "/urlaub(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
     {
       "source": "/im-salon(.*)",
       "headers": [

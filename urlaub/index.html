@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Urlaubsplanung · Feminity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F9F7F4;--gold:#C9A74A;--black:#0A0A0A;--line:#e7e2d8;--red:#b3402e;--green:#3f7d4e;--muted:#6b6b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',sans-serif;background:var(--cream);color:var(--black);line-height:1.5}
+h1,h2,h3{font-family:'Montserrat',sans-serif;font-weight:600;margin:0 0 .5em}
+a{color:var(--gold)}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+header.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 16px;background:#fff;position:sticky;top:0;z-index:5}
+header.bar .brand{font-family:'Montserrat';font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.btn{font:inherit;border:1px solid var(--black);background:var(--black);color:#fff;border-radius:6px;padding:9px 16px;cursor:pointer}
+.btn:hover{opacity:.9}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.btn.ghost{background:transparent;color:var(--black)}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>div{flex:1;min-width:140px}
+.msg{padding:10px 12px;border-radius:6px;margin:10px 0;font-size:14px}
+.msg.err{background:#fbeae6;color:var(--red)}
+.msg.ok{background:#e9f3ec;color:var(--green)}
+.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#eee}
+.tag.offen{background:#fdf3d6;color:#8a6d1a}
+.tag.genehmigt{background:#e9f3ec;color:var(--green)}
+.tag.abgelehnt{background:#fbeae6;color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding:4px 0}
+.cal .d{min-height:62px;border:1px solid var(--line);border-radius:6px;padding:3px;background:#fff;font-size:11px}
+.cal .d.off{background:#f3f0ea;color:#bbb}
+.cal .d.we{background:#f7f4ee}
+.cal .d .n{font-weight:600;font-size:11px;color:var(--muted)}
+.chip{display:block;border-radius:4px;padding:1px 4px;margin-top:2px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.center{max-width:380px;margin:8vh auto}
+.muted{color:var(--muted);font-size:13px}
+.bal{display:flex;gap:18px;flex-wrap:wrap}
+.bal .b{background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:92px}
+.bal .b b{display:block;font-size:22px;font-family:'Montserrat'}
+.monthnav{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.monthnav h3{margin:0}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<section id="loginView" class="hidden">
+  <div class="center card">
+    <h1>Urlaubsplanung</h1>
+    <p class="muted">Bitte mit deinem Namen und Passwort anmelden.</p>
+    <div id="loginMsg"></div>
+    <form id="loginForm">
+      <label>Name</label>
+      <input name="name" autocomplete="username" autofocus required>
+      <label>Passwort</label>
+      <input name="password" type="password" autocomplete="current-password" required>
+      <div style="margin-top:14px"><button class="btn gold" type="submit">Anmelden</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- Passwort ändern (Pflicht) -->
+<section id="pwView" class="hidden">
+  <div class="center card">
+    <h1>Passwort festlegen</h1>
+    <p class="muted">Bitte vergib ein eigenes Passwort (mindestens 8 Zeichen).</p>
+    <div id="pwMsg"></div>
+    <form id="pwForm">
+      <label>Aktuelles Passwort</label>
+      <input name="current" type="password" required>
+      <label>Neues Passwort</label>
+      <input name="neu" type="password" minlength="8" required>
+      <div style="margin-top:14px"><button class="btn gold" type="submit">Speichern</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- App -->
+<section id="appView" class="hidden">
+  <header class="bar">
+    <span class="brand">Feminity · Urlaub</span>
+    <span>
+      <span id="who" class="muted"></span>
+      <button class="btn ghost small" id="logoutBtn">Abmelden</button>
+    </span>
+  </header>
+  <div class="wrap">
+    <div id="appMsg"></div>
+
+    <!-- eigener Resturlaub -->
+    <div class="card" id="balCard">
+      <h2>Mein Urlaub <span id="balYear" class="muted"></span></h2>
+      <div class="bal" id="balBox"></div>
+    </div>
+
+    <!-- Antrag -->
+    <div class="card" id="reqCard">
+      <h2>Urlaub beantragen</h2>
+      <div class="row">
+        <div><label>Von</label><input type="date" id="rStart"></div>
+        <div><label>Bis</label><input type="date" id="rEnd"></div>
+        <div><label>Art</label><select id="rType">
+          <option value="urlaub">Urlaub</option>
+          <option value="krank">Krank</option>
+          <option value="fortbildung">Fortbildung</option>
+          <option value="frei">Frei/unbezahlt</option>
+        </select></div>
+      </div>
+      <label>Notiz (optional)</label>
+      <input id="rNote" maxlength="500" placeholder="z. B. Familienfeier">
+      <p class="muted" id="rPreview"></p>
+      <button class="btn gold" id="rSubmit">Antrag senden</button>
+    </div>
+
+    <!-- Kalender -->
+    <div class="card">
+      <div class="monthnav">
+        <button class="btn ghost small" id="prevM">‹</button>
+        <h3 id="monthLabel"></h3>
+        <button class="btn ghost small" id="nextM">›</button>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="cal" id="cal"></div>
+    </div>
+
+    <!-- Chef: offene Anträge -->
+    <div class="card hidden" id="pendingCard">
+      <h2>Offene Anträge</h2>
+      <div id="pendingBox"></div>
+    </div>
+
+    <!-- meine Anträge -->
+    <div class="card" id="myCard">
+      <h2 id="myTitle">Meine Anträge</h2>
+      <div id="myBox"></div>
+    </div>
+
+    <!-- Chef: Abwesenheit direkt eintragen -->
+    <div class="card hidden" id="absCard">
+      <h2>Abwesenheit eintragen <span class="muted">(z. B. freie Mitarbeiterin)</span></h2>
+      <div class="row">
+        <div><label>Person</label><select id="aMember"></select></div>
+        <div><label>Von</label><input type="date" id="aStart"></div>
+        <div><label>Bis</label><input type="date" id="aEnd"></div>
+        <div><label>Art</label><select id="aType">
+          <option value="frei">Frei/abwesend</option>
+          <option value="urlaub">Urlaub</option>
+          <option value="krank">Krank</option>
+          <option value="fortbildung">Fortbildung</option>
+        </select></div>
+      </div>
+      <button class="btn" id="aSubmit" style="margin-top:12px">Eintragen</button>
+    </div>
+
+    <!-- Chef: Mitglieder -->
+    <div class="card hidden" id="memCard">
+      <h2>Mitglieder</h2>
+      <div id="memBox"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const $ = (s)=>document.querySelector(s);
+const PALETTE = ['#C9A74A','#3f7d4e','#2f6690','#8a4b8f','#b3402e','#1f8a8a','#9a6a2f','#55607a'];
+let STATE = { me:null, year:new Date().getFullYear(), data:null, month:new Date() };
+
+async function api(path, opts){
+  const r = await fetch('/api/urlaub/'+path, Object.assign({
+    headers:{'Content-Type':'application/json'}, credentials:'same-origin'
+  }, opts||{}));
+  let d={}; try{ d=await r.json(); }catch(e){}
+  if(!r.ok && !d.error) d.error='Fehler ('+r.status+')';
+  return d;
+}
+function show(id){ ['loginView','pwView','appView'].forEach(v=>$('#'+v).classList.toggle('hidden', v!==id)); }
+function msg(el, text, kind){ el.innerHTML = text? '<div class="msg '+(kind||'err')+'">'+text+'</div>':''; }
+function deDatum(iso){ const[a,b,c]=iso.split('-'); return c+'.'+b+'.'+a; }
+
+// ── Feiertage/Werktage (Spiegel der Serverlogik, nur für Anzeige) ─────────────
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(Date.UTC(y,mo-1,da));}
+const _hc={};
+function holidays(y){if(_hc[y])return _hc[y];const iso=dt=>dt.toISOString().slice(0,10),p=(dt,n)=>new Date(dt.getTime()+n*864e5),e=easter(y);_hc[y]=new Set([y+'-01-01',iso(p(e,-2)),iso(p(e,1)),y+'-05-01',iso(p(e,39)),iso(p(e,50)),iso(p(e,60)),y+'-10-03',y+'-11-01',y+'-12-25',y+'-12-26']);return _hc[y];}
+function isHol(iso){return holidays(+iso.slice(0,4)).has(iso);}
+function workingDays(s,e){const a=new Date(s+'T00:00:00Z'),b=new Date(e+'T00:00:00Z');if(isNaN(a)||isNaN(b)||b<a)return 0;let n=0;for(let t=a.getTime();t<=b.getTime();t+=864e5){const dt=new Date(t),w=dt.getUTCDay();if(w===0||w===6)continue;if(isHol(dt.toISOString().slice(0,10)))continue;n++;}return n;}
+
+// ── Auth ─────────────────────────────────────────────────────────────────────
+async function boot(){
+  const d = await api('auth?action=me');
+  if(!d.user){ show('loginView'); return; }
+  STATE.me = d.user;
+  if(d.user.mustChange){ show('pwView'); return; }
+  await loadApp();
+}
+$('#loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const f=e.target;
+  const d=await api('auth?action=login',{method:'POST',body:JSON.stringify({name:f.name.value,password:f.password.value})});
+  if(!d.ok){ msg($('#loginMsg'), d.error); return; }
+  STATE.me=d.user;
+  if(d.user.mustChange){ show('pwView'); return; }
+  await loadApp();
+});
+$('#pwForm').addEventListener('submit', async (e)=>{
+  e.preventDefault(); const f=e.target;
+  const d=await api('auth?action=password',{method:'POST',body:JSON.stringify({current:f.current.value,neu:f.neu.value})});
+  if(!d.ok){ msg($('#pwMsg'), d.error); return; }
+  STATE.me.mustChange=false; await loadApp();
+});
+$('#logoutBtn').addEventListener('click', async ()=>{ await api('auth?action=logout',{method:'POST'}); location.reload(); });
+
+// ── App laden & rendern ───────────────────────────────────────────────────────
+async function loadApp(){
+  show('appView');
+  const d = await api('data?action=overview&year='+STATE.year);
+  if(!d.ok){ msg($('#appMsg'), d.error); return; }
+  STATE.data = d;
+  STATE.colors = {};
+  d.members.forEach((m,i)=> STATE.colors[m.id]=PALETTE[i%PALETTE.length]);
+  const chef = d.me.role==='chef';
+  $('#who').textContent = d.me.name + (chef?' · genehmigt':'');
+  $('#balCard').classList.toggle('hidden', !d.me.tracked && !chef);
+  $('#reqCard').classList.toggle('hidden', chef);           // Chef beantragt nicht selbst
+  $('#pendingCard').classList.toggle('hidden', !chef);
+  $('#absCard').classList.toggle('hidden', !chef);
+  $('#memCard').classList.toggle('hidden', !chef);
+  $('#myTitle').textContent = chef ? 'Alle Anträge' : 'Meine Anträge';
+  $('#balYear').textContent = STATE.year;
+
+  renderBalances(); renderCalendar(); renderMy(); if(chef){ renderPending(); renderAbsMembers(); renderMembers(); }
+}
+
+function renderBalances(){
+  const box=$('#balBox'); const b=STATE.data.balances;
+  if(!b.length){ $('#balCard').classList.add('hidden'); return; }
+  box.innerHTML = b.map(x=>`<div class="b"><span class="muted">${x.name}</span>
+    <b>${x.remaining}</b><span class="muted">von ${x.annual+(x.carryOver||0)} · genommen ${x.used}</span></div>`).join('');
+}
+
+function renderCalendar(){
+  const m=STATE.month, y=m.getFullYear(), mo=m.getMonth();
+  $('#monthLabel').textContent = m.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+  const first=new Date(Date.UTC(y,mo,1)); let startDow=(first.getUTCDay()+6)%7; // Mo=0
+  const days=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+  const cal=$('#cal'); cal.innerHTML='';
+  ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach(h=>{const e=document.createElement('div');e.className='h';e.textContent=h;cal.appendChild(e);});
+  for(let i=0;i<startDow;i++){const e=document.createElement('div');e.className='d off';cal.appendChild(e);}
+  const abs=STATE.data.calendar;
+  for(let day=1;day<=days;day++){
+    const iso=`${y}-${String(mo+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const dow=new Date(iso+'T00:00:00Z').getUTCDay();
+    const e=document.createElement('div'); e.className='d'+((dow===0||dow===6)?' we':'')+(isHol(iso)?' we':'');
+    let html=`<div class="n">${day}${isHol(iso)?' ·F':''}</div>`;
+    abs.filter(a=>a.start<=iso && iso<=a.end).forEach(a=>{
+      html+=`<span class="chip" style="background:${STATE.colors[a.memberId]||'#888'}" title="${a.memberName} (${a.type})">${a.memberName}</span>`;
+    });
+    e.innerHTML=html; cal.appendChild(e);
+  }
+  const used={}; abs.forEach(a=>used[a.memberId]=a.memberName);
+  $('#legend').innerHTML = STATE.data.members.map(m=>`<span><span class="dot" style="background:${STATE.colors[m.id]}"></span>${m.name}</span>`).join('');
+}
+$('#prevM').onclick=()=>{STATE.month=new Date(STATE.month.getFullYear(),STATE.month.getMonth()-1,1);renderCalendar();};
+$('#nextM').onclick=()=>{STATE.month=new Date(STATE.month.getFullYear(),STATE.month.getMonth()+1,1);renderCalendar();};
+
+function reqRow(r, canCancel){
+  return `<tr><td>${r.memberName}</td><td>${deDatum(r.start)}–${deDatum(r.end)}</td>
+    <td>${r.days}</td><td>${r.type}</td><td><span class="tag ${r.status}">${r.status}</span>${r.decisionNote?'<div class="muted">'+r.decisionNote+'</div>':''}</td>
+    <td>${canCancel&&(r.status==='offen')?`<button class="btn ghost small" data-cancel="${r.id}">zurückziehen</button>`:''}</td></tr>`;
+}
+function renderMy(){
+  const chef=STATE.data.me.role==='chef';
+  const rows=STATE.data.requests;
+  $('#myBox').innerHTML = rows.length? `<table><thead><tr><th>Wer</th><th>Zeitraum</th><th>Tage</th><th>Art</th><th>Status</th><th></th></tr></thead>
+    <tbody>${rows.map(r=>reqRow(r,true)).join('')}</tbody></table>` : '<p class="muted">Noch keine Anträge.</p>';
+  $('#myBox').querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>cancelReq(b.dataset.cancel));
+}
+function renderPending(){
+  const p=STATE.data.requests.filter(r=>r.status==='offen');
+  if(!p.length){ $('#pendingBox').innerHTML='<p class="muted">Keine offenen Anträge.</p>'; return; }
+  $('#pendingBox').innerHTML = p.map(r=>{
+    const ov=STATE.data.calendar.filter(a=>a.memberId!==r.memberId && a.start<=r.end && r.start<=a.end);
+    return `<div class="card" style="margin:0 0 10px">
+      <b>${r.memberName}</b> · ${deDatum(r.start)}–${deDatum(r.end)} · ${r.days} Tage · ${r.type}
+      ${r.note?'<div class="muted">'+r.note+'</div>':''}
+      ${ov.length?'<div class="msg err">Überschneidung: '+ov.map(o=>o.memberName+' ('+deDatum(o.start)+'–'+deDatum(o.end)+')').join(', ')+'</div>':''}
+      <input placeholder="Anmerkung (optional)" data-note="${r.id}" style="margin:8px 0">
+      <button class="btn green small" data-ok="${r.id}">Genehmigen</button>
+      <button class="btn red small" data-no="${r.id}">Ablehnen</button>
+    </div>`;
+  }).join('');
+  $('#pendingBox').querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>decide(b.dataset.ok,'genehmigt'));
+  $('#pendingBox').querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>decide(b.dataset.no,'abgelehnt'));
+}
+function renderAbsMembers(){
+  $('#aMember').innerHTML = STATE.data.members.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+}
+function renderMembers(){
+  const m=STATE.data.members;
+  $('#memBox').innerHTML = `<table><thead><tr><th>Name</th><th>Rolle</th><th>Zähler</th><th>Anspruch</th><th>Login</th></tr></thead>
+    <tbody>${m.map(x=>`<tr><td>${x.name}</td><td>${x.role==='chef'?'genehmigt':'Mitarbeiterin'}</td>
+    <td>${x.tracked?'ja':'–'}</td><td>${x.tracked?(x.annualDays+(x.carryOver?'+'+x.carryOver:''))+' T':'–'}</td>
+    <td>${x.login?'ja':'nein'}</td></tr>`).join('')}</tbody></table>
+    <p class="muted">Mitglieder, Passwörter und Resturlaub-Überträge verwalte ich für dich – sag mir einfach Bescheid.</p>`;
+}
+
+// Live-Vorschau Werktage
+function previewReq(){
+  const s=$('#rStart').value, e=$('#rEnd').value;
+  if(s&&e&&e>=s){ $('#rPreview').textContent = workingDays(s,e)+' Arbeitstage (Mo–Fr ohne NRW-Feiertage)'; }
+  else $('#rPreview').textContent='';
+}
+$('#rStart').addEventListener('change',previewReq);
+$('#rEnd').addEventListener('change',previewReq);
+
+$('#rSubmit').addEventListener('click', async ()=>{
+  const body={start:$('#rStart').value,end:$('#rEnd').value,type:$('#rType').value,note:$('#rNote').value};
+  if(!body.start||!body.end){ msg($('#appMsg'),'Bitte Von und Bis wählen.'); return; }
+  const d=await api('data?action=request',{method:'POST',body:JSON.stringify(body)});
+  if(!d.ok){ msg($('#appMsg'),d.error); return; }
+  let t='Antrag gesendet'+(d.mailed?' – Benachrichtigung verschickt.':'.');
+  if(d.overlaps&&d.overlaps.length) t+=' Hinweis: Überschneidung mit '+d.overlaps.map(o=>o.memberName).join(', ')+'.';
+  msg($('#appMsg'),t,'ok');
+  $('#rNote').value=''; await loadApp();
+});
+async function decide(id,decision){
+  const note=(document.querySelector('[data-note="'+id+'"]')||{}).value||'';
+  const d=await api('data?action=decide',{method:'POST',body:JSON.stringify({id,decision,note})});
+  if(!d.ok){ msg($('#appMsg'),d.error); return; }
+  await loadApp();
+}
+async function cancelReq(id){
+  if(!confirm('Diesen Eintrag wirklich zurückziehen?'))return;
+  const d=await api('data?action=cancel',{method:'POST',body:JSON.stringify({id})});
+  if(!d.ok){ msg($('#appMsg'),d.error); return; }
+  await loadApp();
+}
+$('#aSubmit').addEventListener('click', async ()=>{
+  const body={memberId:$('#aMember').value,start:$('#aStart').value,end:$('#aEnd').value,type:$('#aType').value};
+  if(!body.memberId||!body.start||!body.end){ msg($('#appMsg'),'Bitte Person und Zeitraum wählen.'); return; }
+  const d=await api('data?action=absence',{method:'POST',body:JSON.stringify(body)});
+  if(!d.ok){ msg($('#appMsg'),d.error); return; }
+  msg($('#appMsg'),'Abwesenheit eingetragen.','ok'); await loadApp();
+});
+
+boot();
+</script>
+</body>
+</html>

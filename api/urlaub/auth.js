@@ -5,7 +5,7 @@ const MAX_VERSUCHE = 8;       // je Login-Name
 const FENSTER = 900;          // 15 Minuten
 
 module.exports = async function (req, res) {
-  const action = (req.query && req.query.action) || '';
+  const action = L.q(req, 'action');
 
   try {
     // ── aktuelle Sitzung abfragen ───────────────────────────────────────────

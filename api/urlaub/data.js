@@ -14,7 +14,7 @@ module.exports = async function (req, res) {
     const me = await L.getMember(s.id);
     if (!me || me.active === false) return L.sendJson(res, 401, { ok: false, error: 'Nicht angemeldet.' });
     const isChef = me.role === 'chef';
-    const action = (req.query && req.query.action) || '';
+    const action = L.q(req, 'action');
 
     if (req.method !== 'GET' && !L.csrfOk(req)) {
       return L.sendJson(res, 403, { ok: false, error: 'Ungültige Herkunft.' });
@@ -22,7 +22,7 @@ module.exports = async function (req, res) {
 
     // ── Übersicht ─────────────────────────────────────────────────────────────
     if (req.method === 'GET' && (action === 'overview' || action === '')) {
-      const year = Number((req.query && req.query.year)) || new Date().getUTCFullYear();
+      const year = Number(L.q(req, 'year')) || new Date().getUTCFullYear();
       const [members, requests] = await Promise.all([L.allMembers(), L.allRequests()]);
       const active = members.filter((m) => m.active !== false);
 

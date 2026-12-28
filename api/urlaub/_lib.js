@@ -255,12 +255,18 @@ function remainingDays(member, requests, year) {
 
 function uid() { return crypto.randomBytes(6).toString('hex'); }
 
+// Query-Parameter robust lesen – auch wenn die Laufzeit req.query nicht füllt.
+function q(req, key) {
+  if (req.query && req.query[key] != null) return String(req.query[key]);
+  try { return new URL(req.url, 'http://x').searchParams.get(key) || ''; } catch { return ''; }
+}
+
 module.exports = {
   kv, kvPipeline, j,
   hashPassword, verifyPassword,
   createSession, getSession, destroySession, sessionCookie, clearCookie, parseCookies,
   readBody, sendJson, csrfOk,
   getMember, allMembers, memberByLogin, allRequests,
-  easter, nrwHolidays, isHoliday, workingDays, validDate, remainingDays, uid,
+  easter, nrwHolidays, isHoliday, workingDays, validDate, remainingDays, uid, q,
   SESSION_TTL, COOKIE, HOST,
 };

@@ -22,7 +22,8 @@ module.exports = async function (req, res) {
 
     // ── Übersicht ─────────────────────────────────────────────────────────────
     if (req.method === 'GET' && (action === 'overview' || action === '')) {
-      const year = Number(L.q(req, 'year')) || new Date().getUTCFullYear();
+      const nd = new Date();
+      const year = Number(L.q(req, 'year')) || (nd.getUTCMonth() >= 10 ? nd.getUTCFullYear() + 1 : nd.getUTCFullYear());
       const [members, requests] = await Promise.all([L.allMembers(), L.allRequests()]);
       const active = members.filter((m) => m.active !== false);
 
@@ -149,7 +150,8 @@ module.exports = async function (req, res) {
       m.carryOver = Number(body.carryOver) || 0;
       m.active = body.active !== false;
       m.login = !!body.login;
-      if (body.password) { m.pass = L.hashPassword(String(body.password)); m.mustChange = true; }
+      if (body.password) { m.pass = L.hashPassword(String(body.password)); }
+      m.mustChange = false;
 
       await L.j.set(`member:${m.id}`, m);
       await L.kv('SADD', 'members', m.id);

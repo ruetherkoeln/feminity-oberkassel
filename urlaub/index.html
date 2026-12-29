@@ -75,18 +75,21 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
   </div>
 </section>
 
-<!-- Passwort ändern (Pflicht) -->
+<!-- Passwort ändern (freiwillig) -->
 <section id="pwView" class="hidden">
   <div class="center card">
-    <h1>Passwort festlegen</h1>
-    <p class="muted">Bitte vergib ein eigenes Passwort (mindestens 8 Zeichen).</p>
+    <h1>Passwort ändern</h1>
+    <p class="muted">Du kannst ein eigenes Passwort vergeben (mindestens 8 Zeichen) – oder dein aktuelles einfach behalten.</p>
     <div id="pwMsg"></div>
     <form id="pwForm">
       <label>Aktuelles Passwort</label>
       <input name="current" type="password" required>
       <label>Neues Passwort</label>
       <input name="neu" type="password" minlength="8" required>
-      <div style="margin-top:14px"><button class="btn gold" type="submit">Speichern</button></div>
+      <div style="margin-top:14px">
+        <button class="btn gold" type="submit">Speichern</button>
+        <button class="btn ghost" type="button" id="pwCancel">Abbrechen</button>
+      </div>
     </form>
   </div>
 </section>
@@ -97,11 +100,20 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
     <span class="brand">Feminity · Urlaub</span>
     <span>
       <span id="who" class="muted"></span>
+      <button class="btn ghost small" id="pwBtn">Passwort ändern</button>
       <button class="btn ghost small" id="logoutBtn">Abmelden</button>
     </span>
   </header>
   <div class="wrap">
     <div id="appMsg"></div>
+
+    <!-- Urlaubsjahr wählen -->
+    <div class="monthnav" id="yearNav">
+      <button class="btn ghost small" id="prevY" title="Vorjahr">‹</button>
+      <h3 id="yearLabel"></h3>
+      <button class="btn ghost small" id="nextY" title="Folgejahr">›</button>
+      <span class="muted">Urlaubsjahr</span>
+    </div>
 
     <!-- eigener Resturlaub -->
     <div class="card" id="balCard">
@@ -179,7 +191,10 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-a
 <script>
 const $ = (s)=>document.querySelector(s);
 const PALETTE = ['#C9A74A','#3f7d4e','#2f6690','#8a4b8f','#b3402e','#1f8a8a','#9a6a2f','#55607a'];
-let STATE = { me:null, year:new Date().getFullYear(), data:null, month:new Date() };
+// Urlaubsjahr: ab November schon das Folgejahr vorbelegen (Planung läuft dem Kalender voraus)
+const _now = new Date();
+const PLAN_YEAR = _now.getMonth() >= 10 ? _now.getFullYear()+1 : _now.getFullYear();
+let STATE = { me:null, year:PLAN_YEAR, data:null, month:new Date(PLAN_YEAR,0,1) };
 
 async function api(path, opts){
   const r = await fetch('/api/urlaub/'+path, Object.assign({
@@ -205,7 +220,6 @@ async function boot(){
   const d = await api('auth?action=me');
   if(!d.user){ show('loginView'); return; }
   STATE.me = d.user;
-  if(d.user.mustChange){ show('pwView'); return; }
   await loadApp();
 }
 $('#loginForm').addEventListener('submit', async (e)=>{
@@ -214,15 +228,16 @@ $('#loginForm').addEventListener('submit', async (e)=>{
   const d=await api('auth?action=login',{method:'POST',body:JSON.stringify({name:f.name.value,password:f.password.value})});
   if(!d.ok){ msg($('#loginMsg'), d.error); return; }
   STATE.me=d.user;
-  if(d.user.mustChange){ show('pwView'); return; }
   await loadApp();
 });
 $('#pwForm').addEventListener('submit', async (e)=>{
   e.preventDefault(); const f=e.target;
   const d=await api('auth?action=password',{method:'POST',body:JSON.stringify({current:f.current.value,neu:f.neu.value})});
   if(!d.ok){ msg($('#pwMsg'), d.error); return; }
-  STATE.me.mustChange=false; await loadApp();
+  f.reset(); await loadApp();
 });
+$('#pwBtn').addEventListener('click', ()=>{ msg($('#pwMsg'),''); $('#pwForm').reset(); show('pwView'); });
+$('#pwCancel').addEventListener('click', ()=>{ show('appView'); });
 $('#logoutBtn').addEventListener('click', async ()=>{ await api('auth?action=logout',{method:'POST'}); location.reload(); });
 
 // ── App laden & rendern ───────────────────────────────────────────────────────
@@ -240,8 +255,12 @@ async function loadApp(){
   $('#pendingCard').classList.toggle('hidden', !chef);
   $('#absCard').classList.toggle('hidden', !chef);
   $('#memCard').classList.toggle('hidden', !chef);
-  $('#myTitle').textContent = chef ? 'Alle Anträge' : 'Meine Anträge';
+  const freelance = !chef && !d.me.tracked;   // freie MA: kein Resturlaub, Eintrag direkt
+  document.querySelector('#reqCard h2').textContent = freelance ? 'Abwesenheit eintragen' : 'Urlaub beantragen';
+  $('#rSubmit').textContent = freelance ? 'Eintragen' : 'Antrag senden';
+  $('#myTitle').textContent = chef ? 'Alle Anträge' : (freelance ? 'Meine Einträge' : 'Meine Anträge');
   $('#balYear').textContent = STATE.year;
+  $('#yearLabel').textContent = STATE.year;
 
   renderBalances(); renderCalendar(); renderMy(); if(chef){ renderPending(); renderAbsMembers(); renderMembers(); }
 }
@@ -277,6 +296,9 @@ function renderCalendar(){
 }
 $('#prevM').onclick=()=>{STATE.month=new Date(STATE.month.getFullYear(),STATE.month.getMonth()-1,1);renderCalendar();};
 $('#nextM').onclick=()=>{STATE.month=new Date(STATE.month.getFullYear(),STATE.month.getMonth()+1,1);renderCalendar();};
+function setYear(y){ STATE.year=y; STATE.month=new Date(y,0,1); loadApp(); }
+$('#prevY').onclick=()=>setYear(STATE.year-1);
+$('#nextY').onclick=()=>setYear(STATE.year+1);
 
 function reqRow(r, canCancel){
   return `<tr><td>${r.memberName}</td><td>${deDatum(r.start)}–${deDatum(r.end)}</td>
@@ -333,7 +355,7 @@ $('#rSubmit').addEventListener('click', async ()=>{
   if(!body.start||!body.end){ msg($('#appMsg'),'Bitte Von und Bis wählen.'); return; }
   const d=await api('data?action=request',{method:'POST',body:JSON.stringify(body)});
   if(!d.ok){ msg($('#appMsg'),d.error); return; }
-  let t='Antrag gesendet'+(d.mailed?' – Benachrichtigung verschickt.':'.');
+  let t = d.direkt ? 'Eintrag gespeichert – im Teamkalender sichtbar.' : ('Antrag gesendet'+(d.mailed?' – Benachrichtigung verschickt.':'.'));
   if(d.overlaps&&d.overlaps.length) t+=' Hinweis: Überschneidung mit '+d.overlaps.map(o=>o.memberName).join(', ')+'.';
   msg($('#appMsg'),t,'ok');
   $('#rNote').value=''; await loadApp();

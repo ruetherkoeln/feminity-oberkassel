@@ -22,7 +22,8 @@ module.exports = async function (req, res) {
 
     // ── Übersicht ─────────────────────────────────────────────────────────────
     if (req.method === 'GET' && (action === 'overview' || action === '')) {
-      const year = Number(L.q(req, 'year')) || new Date().getUTCFullYear();
+      const nd = new Date();
+      const year = Number(L.q(req, 'year')) || (nd.getUTCMonth() >= 10 ? nd.getUTCFullYear() + 1 : nd.getUTCFullYear());
       const [members, requests] = await Promise.all([L.allMembers(), L.allRequests()]);
       const active = members.filter((m) => m.active !== false);
 
@@ -63,16 +64,22 @@ module.exports = async function (req, res) {
       const requests = await L.allRequests();
       const overlaps = overlapList(requests, start, end, me.id);
 
+      // Festangestellte (mit Resturlaub) → Antrag zur Genehmigung.
+      // Freie Mitarbeiterinnen (kein Zähler) → direkt bestätigter Eintrag,
+      // damit die Abwesenheit sofort im Teamkalender sichtbar ist.
+      const direkt = !me.tracked;
+      const now = new Date().toISOString();
       const r = {
         id: L.uid(), memberId: me.id, memberName: me.name,
         start, end, type, note, days,
-        status: 'offen', createdAt: new Date().toISOString(),
+        status: direkt ? 'genehmigt' : 'offen', createdAt: now,
       };
+      if (direkt) { r.decidedAt = now; r.decidedBy = me.name; }
       await L.j.set(`req:${r.id}`, r);
       await L.kv('SADD', 'reqs', r.id);
 
       const mailed = await mailAdminNeuerAntrag(r, overlaps).catch(() => false);
-      return L.sendJson(res, 200, { ok: true, request: publicReq(r), overlaps, mailed });
+      return L.sendJson(res, 200, { ok: true, request: publicReq(r), overlaps, mailed, direkt });
     }
 
     // ── Genehmigen / Ablehnen (nur Chef) ──────────────────────────────────────
@@ -149,7 +156,8 @@ module.exports = async function (req, res) {
       m.carryOver = Number(body.carryOver) || 0;
       m.active = body.active !== false;
       m.login = !!body.login;
-      if (body.password) { m.pass = L.hashPassword(String(body.password)); m.mustChange = true; }
+      if (body.password) { m.pass = L.hashPassword(String(body.password)); }
+      m.mustChange = false;
 
       await L.j.set(`member:${m.id}`, m);
       await L.kv('SADD', 'members', m.id);
@@ -193,7 +201,8 @@ async function mailAdminNeuerAntrag(r, overlaps) {
   const zugang = smtpZugang();
   if (!zugang) return false;
   const von = process.env.MAIL_VON || zugang.benutzer;
-  let text = `Neuer Urlaubsantrag\n\n`
+  const direkt = r.status === 'genehmigt';
+  let text = (direkt ? `Neuer Abwesenheits-Eintrag (freie Mitarbeiterin)\n\n` : `Neuer Urlaubsantrag\n\n`)
     + `Mitarbeiterin: ${r.memberName}\n`
     + `Zeitraum: ${deDatum(r.start)} – ${deDatum(r.end)} (${r.days} Arbeitstage)\n`
     + `Art: ${r.type}\n`;
@@ -202,10 +211,14 @@ async function mailAdminNeuerAntrag(r, overlaps) {
     text += `\nAchtung – Überschneidung mit:\n`
       + overlaps.map((o) => `  • ${o.memberName}: ${deDatum(o.start)} – ${deDatum(o.end)}`).join('\n') + '\n';
   }
-  text += `\nZum Genehmigen anmelden: https://${L.HOST}/\n`;
+  text += direkt
+    ? `\nDer Eintrag ist bereits im Teamkalender sichtbar. Übersicht: https://${L.HOST}/\n`
+    : `\nZum Genehmigen anmelden: https://${L.HOST}/\n`;
   await sendenMitZweitversuch(zugang, {
     von, vonName: 'Feminity Urlaubsplanung', an: ADMIN_MAIL,
-    betreff: `Urlaubsantrag: ${r.memberName} (${deDatum(r.start)}–${deDatum(r.end)})`,
+    betreff: direkt
+      ? `Abwesenheit eingetragen: ${r.memberName} (${deDatum(r.start)}–${deDatum(r.end)})`
+      : `Urlaubsantrag: ${r.memberName} (${deDatum(r.start)}–${deDatum(r.end)})`,
     text,
   });
   return true;

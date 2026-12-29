@@ -31,11 +31,16 @@ Subdomain `urlaub.feminity-oberkassel.de` (noindex).
 
 ## Rollen & Daten
 
-- **chef** (Andreas Ruether): genehmigt, trägt Abwesenheiten für freie
-  Mitarbeiterinnen ein, kein eigener Urlaubszähler.
-- **ma** (Mitarbeiterin): stellt Anträge, sieht eigenen Resturlaub + Kalender.
+- **chef** (Andreas Ruether): genehmigt Anträge, kann Abwesenheiten auch direkt
+  eintragen, kein eigener Urlaubszähler.
+- **ma** (festangestellt, `tracked:true`): stellt Anträge (Genehmigung durch
+  Chef), sieht eigenen Resturlaub + Kalender.
+- **Freie Mitarbeiterin** (`tracked:false`, eigener Login): trägt Urlaub/
+  Abwesenheit selbst ein – wird direkt bestätigt und ist sofort im Teamkalender
+  sichtbar (bewusst unabhängig von Treatwell); kein Resturlaub-Zähler.
 - `tracked: true` → Resturlaub-Zähler (Jahresanspruch + Übertrag − genommen).
-- Freie Mitarbeiterinnen: `tracked:false`, `login:false` – nur Kalender.
+- Server entscheidet anhand von `me.tracked`: `request` legt bei freien MA
+  `status:'genehmigt'` an, bei festangestellten `status:'offen'`.
 
 Keys in Redis: `member:<id>`, Set `members`, `login:<name>` → id,
 `req:<id>`, Set `reqs`, `sess:<token>` (TTL), `rl:login:<name>` (Ratenlimit).
@@ -49,9 +54,10 @@ Keys in Redis: `member:<id>`, Set `members`, `login:<name>` → id,
 ## Betrieb
 
 - **Startaufstellung:** Nicky 24 T, Zahra 24 T, Evelin 8 T (mit Zähler);
-  Jackie, NN (frei, nur Kalender); Andreas = genehmigt.
+  Jackie, NN (frei, eigener Login, Einträge direkt im Kalender); Andreas = genehmigt.
 - **Mitglied/Passwort/Übertrag ändern:** über `data.js?action=member` (Chef)
-  oder per Seed-/Pflegeskript. Erst-Passwörter erzwingen Änderung beim 1. Login.
+  oder per Seed-/Pflegeskript. Erst-Passwort kann behalten werden; „Passwort
+  ändern" ist freiwillig (kein Zwangswechsel).
 - **DNS:** CNAME `urlaub` → `eec1dd327726c848.vercel-dns-017.com` bei IONOS.
 - **Datenschutz:** EU-Hosting (Frankfurt), noindex, Passwort-Hashes, Zugriff nur
   angemeldet. AV-Vertrag mit Upstash erforderlich (Mitarbeiterdaten).

@@ -255,7 +255,10 @@ async function loadApp(){
   $('#pendingCard').classList.toggle('hidden', !chef);
   $('#absCard').classList.toggle('hidden', !chef);
   $('#memCard').classList.toggle('hidden', !chef);
-  $('#myTitle').textContent = chef ? 'Alle Anträge' : 'Meine Anträge';
+  const freelance = !chef && !d.me.tracked;   // freie MA: kein Resturlaub, Eintrag direkt
+  document.querySelector('#reqCard h2').textContent = freelance ? 'Abwesenheit eintragen' : 'Urlaub beantragen';
+  $('#rSubmit').textContent = freelance ? 'Eintragen' : 'Antrag senden';
+  $('#myTitle').textContent = chef ? 'Alle Anträge' : (freelance ? 'Meine Einträge' : 'Meine Anträge');
   $('#balYear').textContent = STATE.year;
   $('#yearLabel').textContent = STATE.year;
 
@@ -352,7 +355,7 @@ $('#rSubmit').addEventListener('click', async ()=>{
   if(!body.start||!body.end){ msg($('#appMsg'),'Bitte Von und Bis wählen.'); return; }
   const d=await api('data?action=request',{method:'POST',body:JSON.stringify(body)});
   if(!d.ok){ msg($('#appMsg'),d.error); return; }
-  let t='Antrag gesendet'+(d.mailed?' – Benachrichtigung verschickt.':'.');
+  let t = d.direkt ? 'Eintrag gespeichert – im Teamkalender sichtbar.' : ('Antrag gesendet'+(d.mailed?' – Benachrichtigung verschickt.':'.'));
   if(d.overlaps&&d.overlaps.length) t+=' Hinweis: Überschneidung mit '+d.overlaps.map(o=>o.memberName).join(', ')+'.';
   msg($('#appMsg'),t,'ok');
   $('#rNote').value=''; await loadApp();
